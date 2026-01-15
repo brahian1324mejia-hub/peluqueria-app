@@ -27,6 +27,12 @@ export default function Header() {
             >
               Profesionales
             </Link>
+            <Link
+              to="/admin"
+              className="hover:text-red-400 transition-colors"
+            >
+              Admin
+            </Link>
           </div>
         </nav>
       </div>
