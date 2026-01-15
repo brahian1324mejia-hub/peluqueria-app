@@ -15,6 +15,7 @@ export default function Home() {
     const { data, error } = await supabase
       .from('services')
       .select('*')
+      .is('deleted_at', null)
       .order('id')
 
     if (error) {

@@ -27,8 +27,8 @@ export default function Booking() {
 
   const loadData = async () => {
     const [servicesRes, professionalsRes] = await Promise.all([
-      supabase.from('services').select('*').order('id'),
-      supabase.from('professionals').select('*').order('id')
+      supabase.from('services').select('*').is('deleted_at', null).order('id'),
+      supabase.from('professionals').select('*').is('deleted_at', null).order('id')
     ])
 
     if (servicesRes.data) setServices(servicesRes.data)

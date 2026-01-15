@@ -17,7 +17,7 @@ export default function Agenda() {
   }, [])
 
   const loadProfessionals = async () => {
-    const { data } = await supabase.from('professionals').select('*')
+    const { data } = await supabase.from('professionals').select('*').is('deleted_at', null)
     if (data) setProfessionals(data)
     setLoading(false)
   }
@@ -25,7 +25,7 @@ export default function Agenda() {
   const loadAppointments = async (professionalId) => {
     const [appointmentsRes, servicesRes] = await Promise.all([
       appointmentService.getAppointmentsByProfessional(professionalId),
-      supabase.from('services').select('*')
+      supabase.from('services').select('*').is('deleted_at', null)
     ])
 
     if (appointmentsRes.success) setAppointments(appointmentsRes.data)
